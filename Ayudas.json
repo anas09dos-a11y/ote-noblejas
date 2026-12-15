@@ -1,0 +1,60 @@
+{
+  "actualizado": "15/12/2026 08:00",
+  "ayudas": [
+    {
+      "nombre": "Ayudas económicas para estudiantes - Curso 2025/2026",
+      "para": "vecinos",
+      "estado": "ABIERTA",
+      "quien": "Estudiantes empadronados en Noblejas: Universidad / Grado, FP Medio y Superior, Bachillerato, Posgrado y Oposiciones",
+      "que": "Gastos de matrícula, residencia y material",
+      "plazo": "15 de diciembre de 2026",
+      "donde": "Ayuntamiento de Noblejas - Sede municipal",
+      "nota": "⚠️ Cierra en breve. Avisar con prioridad.",
+      "enlace": "https://noblejas.es"
+    },
+    {
+      "nombre": "Ayudas a la adquisición de vivienda por jóvenes en municipios de menos de 5.000 hab.",
+      "para": "vecinos",
+      "estado": "CERRADA",
+      "quien": "Mayores de edad y menores de 35 años, sin vivienda en propiedad en España",
+      "que": "Hasta 10.800 €, máximo 20% del precio de compra de vivienda habitual",
+      "plazo": "Convocatoria antigua - Cerrada",
+      "donde": "Sede electrónica JCCM",
+      "nota": "Guardada como referencia para la próxima convocatoria.",
+      "enlace": "https://noblejas.es"
+    },
+    {
+      "nombre": "Complemento de ayuda a la infancia (IMV)",
+      "para": "vecinos",
+      "estado": "ABIERTA",
+      "quien": "Unidades de convivencia con menores que cumplan requisitos del IMV",
+      "que": "100 €/mes si <3 años, 70 € si 3-6 años, 50 € si 6-18 años",
+      "plazo": "Abierto todo el año",
+      "donde": "INSS - No se tramita en el Ayuntamiento",
+      "nota": "Comprobar en INSS antes de informar.",
+      "enlace": "https://noblejas.es"
+    },
+    {
+      "nombre": "Programa DUS 5000 - Energía limpia municipios reto demográfico",
+      "para": "ayto",
+      "estado": "CERRADA",
+      "quien": "Ayuntamiento de Noblejas",
+      "que": "Hasta 85% - 100% si es proyecto integral. Medida 4: alumbrado eficiente",
+      "plazo": "Ya ejecutado en Noblejas",
+      "donde": "IDAE / Fondos NextGenerationEU",
+      "nota": "Ejemplo: 1.709 luminarias LED renovadas con 474.597,90 €.",
+      "enlace": "https://www.idae.es"
+    },
+    {
+      "nombre": "Ayudas autoconsumo y eficiencia energética - JCCM / IDAE",
+      "para": "ayto",
+      "estado": "ABIERTA",
+      "quien": "Ayuntamiento de Noblejas y vecinos",
+      "que": "Placas solares, autoconsumo, rehabilitación energética",
+      "plazo": "Consultar convocatoria vigente en JCCM",
+      "donde": "JCCM / IDAE",
+      "nota": "Revisar cada mañana en la actualización automática.",
+      "enlace": "https://www.jccm.es"
+    }
+  ]
+}
