@@ -82,7 +82,12 @@ except:
 nuevas = [x for x in [noblejas, jccm_vivienda, jccm_auto, idae] if x]
 nombres = [a["nombre"] for a in actual]
 
-for n in nuevas:
+
+        for n in nuevas:
+    existe = next((a for a in actual if a["nombre"] == n["nombre"]), None)
+    if existe and existe.get("estado") in ["AGOTADA", "CERRADA"]:
+        print("No se toca, marcada a mano como:", existe["estado"])
+        continue
     if n["nombre"] not in nombres:
         actual.append(n)
         print("Añadida nueva:", n["nombre"])
