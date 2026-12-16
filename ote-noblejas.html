@@ -3,45 +3,42 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Noblejas Sostenible</title>
+<title>OTE Noblejas - Ayudas</title>
+<link rel="icon" href="IMG_3730.png">
 <style>
-  *{box-sizing:border-box}
-  body{font-family:Arial,sans-serif;margin:0;background:#f4f4f4;color:#222}
-  header{background:#0b6e4f;color:white;padding:14px 15px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
-  header h1{margin:0;font-size:20px}
-  #campana{background:white;border:none;font-size:20px;padding:8px 12px;border-radius:20px;cursor:pointer;position:relative}
-  #numCampana{background:red;color:white;border-radius:50%;padding:2px 7px;font-size:13px;position:absolute;top:-5px;right:-5px}
-  #saludo{background:#0b6e4f;color:white;padding:0 15px 12px;font-size:14px}
-  #panel{display:none;background:white;margin:10px;padding:15px;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.15)}
-  .solicitud{border-bottom:1px solid #ddd;padding:10px 0;font-size:14px}
-  .solicitud b{color:#0b6e4f}
-  #buscador{margin:12px 10px 8px;width:calc(100% - 20px);padding:14px;border-radius:14px;border:1px solid #ddd;background:white;font-size:16px}
-  .filtros{display:flex;gap:8px;padding:0 10px 12px}
-  .filtros select{flex:1;padding:12px;border-radius:12px;border:1px solid #ddd;background:#eee;font-size:15px;font-weight:bold}
-  .ayuda{background:white;margin:0 10px 12px;padding:16px;border-radius:16px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
-  .badge{display:inline-block;padding:6px 12px;border-radius:20px;font-size:13px;font-weight:bold;margin-bottom:10px}
-  .abierta{background:#d4edda;color:#155724}
-  .cerrada{background:#f8d7da;color:#721c24}
-  .para{background:#eee;color:#333;margin-left:6px}
-  .ayuda h3{margin:0 0 12px;font-size:19px;line-height:1.3}
-  .ayuda p{margin:6px 0;font-size:15px;line-height:1.4}
-  .ayuda p b{color:#0b6e4f}
-  .nota{background:#fff3cd;padding:12px;border-radius:10px;margin:12px 0;font-size:14px}
-  .btn-verde{display:block;text-align:center;background:#0b6e4f;color:white;padding:14px;border-radius:10px;text-decoration:none;font-weight:800;margin-top:8px}
-  footer{text-align:center;color:#777;font-size:13px;padding:10px 20px 30px;line-height:1.4}
-  #login{position:fixed;inset:0;background:#0b6e4f;display:flex;align-items:center;justify-content:center;padding:20px;z-index:99}
+  *{box-sizing:border-box;font-family:system-ui,Arial}
+  body{margin:0;background:#f2f4f7;color:#111}
+  header{background:#0F5D3E;color:white;padding:12px 16px;position:sticky;top:0;display:flex;align-items:center;justify-content:space-between}
+  .logo-pill{background:white;border-radius:14px;padding:6px 12px}
+  .logo-pill img{height:48px;display:block}
+  .bell{font-size:24px}
+  .bar{padding:12px 16px;background:white;position:sticky;top:78px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+  input,select{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;font-size:15px;margin-bottom:8px}
+  .row{display:flex;gap:8px}
+  .row select{flex:1}
+  .card{background:white;margin:12px 16px;padding:16px;border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+  .pill{display:inline-block;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:700}
+  .abierta{background:#d9f5e3;color:#0b6b33}
+  .cerrada{background:#fde0e0;color:#9b1c1c}
+  .card h2{margin:10px 0 6px;font-size:18px}
+  .card p{margin:4px 0;font-size:14px;line-height:1.4}
+  b{color:#0b5a3c}
+  .btn{display:block;text-align:center;background:#0b5a3c;color:white;padding:12px;border-radius:10px;text-decoration:none;margin-top:10px;font-weight:700;border:0;cursor:pointer}
+  .foot{padding:16px;text-align:center;font-size:12px;color:#777}
+  .update{background:#eef6ff;padding:10px 16px;font-size:13px}
+  #login{position:fixed;inset:0;background:#0b5a3c;display:flex;align-items:center;justify-content:center;padding:20px;z-index:99}
   .login-box{background:white;width:100%;max-width:360px;padding:24px;border-radius:16px;text-align:center}
-  .login-box h1{margin:0;color:#0b6e4f}
-  .login-box select,.login-box input{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;font-size:15px;margin-bottom:10px}
-  .btn{display:block;background:#0b6e4f;color:white;padding:12px;border-radius:10px;text-decoration:none;margin-top:10px;font-weight:700;border:0;cursor:pointer;width:100%}
+  .login-box img{height:56px;margin-bottom:10px}
+  .login-box h1{margin:0;color:#0b5a3c}
+  .login-box p{font-size:13px;color:#666}
   #error{color:#b00020;font-size:13px;display:none;margin-top:8px}
   #app{display:none}
 </style>
 </head>
 <body>
-
 <div id="login">
   <div class="login-box">
+    <img src="IMG_3731.png" alt="Noblejas Sostenible">
     <h1>OTE Noblejas</h1>
     <p>Acceso interno · Solo personal OTE</p>
     <select id="usuario">
@@ -53,123 +50,60 @@
     <p id="error">Usuario o contraseña incorrectos.</p>
   </div>
 </div>
-
 <div id="app">
 <header>
-  <h1>🏛️ Noblejas Sostenible</h1>
-  <button id="campana" onclick="abrirCerrar()">🔔 <span id="numCampana">0</span></button>
+  <div class="logo-pill"><img src="IMG_3731.png" alt="Noblejas Sostenible"></div>
+  <span class="bell">🔔</span>
 </header>
-<div id="saludo"></div>
-
-<div id="panel">
-  <h2 style="margin:0 0 5px">🔔 Solicitudes recibidas</h2>
-  <p id="total"></p>
-  <div id="listaSolicitudes">Cargando...</div>
-  <button onclick="abrirCerrar()" style="margin-top:10px;padding:10px;width:100%;border-radius:10px">Cerrar</button>
+<div class="update" id="update-text">🔄 Cargando actualización automática...</div>
+<div class="bar">
+  <input id="buscador" placeholder="Buscar: estudiantes, vivienda, placas..." oninput="filtrar()">
+  <div class="row">
+    <select id="tipo" onchange="filtrar()"><option value="todas">Todas las ayudas</option><option value="vecinos">Para vecinos</option><option value="ayto">Para el Ayuntamiento</option></select>
+    <select id="estado" onchange="filtrar()"><option value="todas">Abiertas + Cerradas</option><option value="ABIERTA">Solo abiertas</option><option value="CERRADA">Solo cerradas</option></select>
+  </div>
 </div>
-
-<input id="buscador" placeholder="Buscar: estudiantes, vivienda, placas..." oninput="pintarAyudas()">
-
-<div class="filtros">
-  <select id="tipo" onchange="pintarAyudas()">
-    <option value="todas">Todas las ayudas</option>
-    <option value="vecinos">Solo vecinos</option>
-    <option value="ayto">Solo Ayuntamiento</option>
-  </select>
-  <select id="filtroEstado" onchange="pintarAyudas()">
-    <option value="todas">Abiertas + Cerradas</option>
-    <option value="abierta">Solo Abiertas</option>
-    <option value="cerrada">Solo Cerradas</option>
-  </select>
+<div id="lista"><p style="text-align:center;padding:20px">Cargando ayudas...</p></div>
+<div class="foot">OTE Noblejas · Información orientativa. Comprobar siempre en la web oficial antes de comunicarla al ciudadano.</div>
 </div>
-
-<div id="listaAyudas"></div>
-<footer>OTE Noblejas · Información orientativa. Comprobar siempre en la web oficial antes de comunicarla al ciudadano.</footer>
-</div>
-
 <script>
 const USUARIOS = {
-  direccion: { nombre:"Dirección OTE", clave:"DireccionOTE01", rol:"direccion" },
-  info: { nombre:"Info OTE", clave:"InfoOTE02", rol:"info" }
+  direccion: { nombre:"Dirección OTE", clave:"DireccionOTE01" },
+  info: { nombre:"Info OTE", clave:"InfoOTE02" }
 };
-let usuarioActual = null;
 function entrar(){
   const u = document.getElementById('usuario').value;
   const v = document.getElementById('clave').value;
   if(v === USUARIOS[u].clave){
-    usuarioActual = USUARIOS[u];
     document.getElementById('login').style.display = "none";
     document.getElementById('app').style.display = "block";
-    document.getElementById('saludo').innerText = "Conectado como: " + usuarioActual.nombre + " · " + (usuarioActual.rol==="direccion" ? "Ves todas las ayudas" : "Ves solo ayudas de vecinos");
-    if(usuarioActual.rol === "info"){ document.getElementById('tipo').value = "vecinos"; }
-    cargarAyudas(); cargarSolicitudes();
+    cargarAyudas();
   } else { document.getElementById('error').style.display = "block"; }
 }
 document.getElementById('clave').addEventListener('keydown', e=>{ if(e.key==='Enter') entrar(); });
-
-let todasAyudas = [];
-function getEstado(a){
-  let e = (a.estado || a.status || "").toLowerCase();
-  if(e.includes("cerr")) return "cerrada";
-  if(e.includes("abier")) return "abierta";
-  return "abierta";
+let ayudas = [];
+function cargarAyudas(){
+  fetch('ayudas.json')
+    .then(r => r.json())
+    .then(datos => {
+      ayudas = datos.ayudas;
+      document.getElementById('update-text').innerHTML = "🔄 <b>Actualización automática diaria:</b> Última revisión " + datos.actualizado;
+      filtrar();
+    })
+    .catch(()=>{ document.getElementById('lista').innerHTML = "<p style='text-align:center;padding:20px'>Error al cargar ayudas.json.</p>"; });
 }
-function getPara(a){
-  let p = (a.para || a.tipo || a.destinatario || "vecinos").toLowerCase();
-  if(p.includes("ayunt") || p.includes("ayto")) return "ayto";
-  return "vecinos";
-}
-async function cargarAyudas(){
-  try{
-    const r = await fetch("ayudas.json?v=" + Date.now());
-    const data = await r.json();
-    todasAyudas = Array.isArray(data) ? data : (data.ayudas || []);
-    pintarAyudas();
-  }catch(e){ document.getElementById("listaAyudas").innerHTML = "<p style='padding:15px'>Error cargando ayudas</p>"; }
-}
-function pintarAyudas(){
-  const q = (document.getElementById("buscador").value || "").toLowerCase();
-  const tipo = document.getElementById("tipo").value;
-  const estadoFiltro = document.getElementById("filtroEstado").value;
-  let html = "";
-  todasAyudas.forEach(a=>{
-    const titulo = a.titulo || a.nombre || "Ayuda";
-    const estado = getEstado(a);
-    const para = getPara(a);
-    const paraQuien = a.para_quien || a.quien || (para==="ayto" ? "Ayuntamiento de Noblejas y vecinos" : "Vecinos de Noblejas");
-    const queDan = a.que_dan || a.que || a.descripcion || a.descripción || "";
-    const hasta = a.hasta_cuando || a.plazo || "Consultar convocatoria vigente";
-    const donde = a.donde || a.donde_se_pide || "Ver convocatoria";
-    const nota = a.nota || "Revisar cada mañana en la actualización automática.";
-    const link = a.enlace || a.url || "#";
-    const txt = (titulo + " " + queDan + " " + paraQuien).toLowerCase();
-    if(usuarioActual && usuarioActual.rol === "info" && para === "ayto") return;
-    if(tipo !== 'todas' && para !== tipo) return;
-    if(estadoFiltro !== 'todas' && estado !== estadoFiltro) return;
-    if(q && !txt.includes(q)) return;
-    html += `<div class="ayuda"><span class="badge ${estado}">${estado==='abierta'?'● ABIERTA':'● CERRADA'}</span><span class="badge para">${para==='vecinos'?'PARA VECINOS':'PARA AYUNTAMIENTO'}</span><h3>${titulo}</h3><p><b>¿Para quién?</b> ${paraQuien}</p><p><b>¿Qué dan?</b> ${queDan}</p><p><b>¿Hasta cuándo?</b> ${hasta}</p><p><b>¿Dónde se pide?</b> ${donde}</p><div class="nota">${nota}</div><a class="btn-verde" href="${link}" target="_blank">Ver fuente oficial ↗</a></div>`;
+function filtrar(){
+  const q = document.getElementById('buscador').value.toLowerCase();
+  const tipo = document.getElementById('tipo').value;
+  const estado = document.getElementById('estado').value;
+  const lista = document.getElementById('lista');
+  lista.innerHTML = "";
+  const filtradas = ayudas.filter(a => (tipo==="todas" || a.para===tipo) && (estado==="todas" || a.estado===estado) && (a.nombre.toLowerCase().includes(q) || a.quien.toLowerCase().includes(q) || a.que.toLowerCase().includes(q)));
+  if(filtradas.length===0) lista.innerHTML = "<p style='text-align:center;padding:20px'>No hay ayudas con ese filtro.</p>";
+  filtradas.forEach(a=>{
+    const clase = a.estado==="ABIERTA" ? "abierta" : "cerrada";
+    lista.innerHTML += `<div class="card"><span class="pill ${clase}">● ${a.estado}</span> <span class="pill" style="background:#eee">${a.para==="vecinos"?"PARA VECINOS":"PARA AYUNTAMIENTO"}</span><h2>${a.nombre}</h2><p><b>¿Para quién?</b> ${a.quien}</p><p><b>¿Qué dan?</b> ${a.que}</p><p><b>¿Hasta cuándo?</b> ${a.plazo}</p><p><b>¿Dónde se pide?</b> ${a.donde}</p><p style="background:#fff8d6;padding:8px;border-radius:8px">${a.nota}</p><a class="btn" href="${a.enlace}" target="_blank">Ver fuente oficial ↗</a></div>`;
   });
-  if(!html) html = "<p style='padding:15px'>No hay ayudas con ese filtro.</p>";
-  document.getElementById("listaAyudas").innerHTML = html;
-}
-const HOJA_URL = "https://docs.google.com/spreadsheets/d/185YY-J022MMSJkqmQs0WnhbGlP2FrZP-j4ot4yyDTGg/export?format=csv";
-function separarCSV(l){ const r=[]; let a=""; let c=false; for(let ch of l){ if(ch=='"') c=!c; else if(ch==',' && !c){ r.push(a); a=""; } else a+=ch; } r.push(a); return r; }
-async function cargarSolicitudes(){
-  try{
-    const r = await fetch(HOJA_URL); const texto = await r.text(); const lineas = texto.trim().split("\n");
-    if(lineas.length<=1) return;
-    const cab = separarCSV(lineas[0]); const filas = lineas.slice(1);
-    let vistos = parseInt(localStorage.getItem("solicitudesVistas") || "0"); let nuevos = filas.length - vistos; if(nuevos<0) nuevos=0;
-    document.getElementById("numCampana").innerText = nuevos;
-    document.getElementById("numCampana").style.display = nuevos==0 ? "none" : "inline-block";
-    document.getElementById("total").innerText = "Total: " + filas.length + " solicitudes";
-    let html=""; [...filas].reverse().forEach(f=>{ const d=separarCSV(f); html+=`<div class="solicitud">`; cab.forEach((ca,i)=>{ if(d[i]) html+=`<div><b>${ca}:</b> ${d[i]}</div>`; }); html+=`</div>`; });
-    document.getElementById("listaSolicitudes").innerHTML = html; window.totalSolicitudes = filas.length;
-  }catch(e){}
-}
-function abrirCerrar(){
-  const p = document.getElementById("panel"); const abierto = p.style.display=="block";
-  if(!abierto){ p.style.display="block"; localStorage.setItem("solicitudesVistas", window.totalSolicitudes); document.getElementById("numCampana").innerText="0"; document.getElementById("numCampana").style.display="none"; } else { p.style.display="none"; }
 }
 </script>
 </body>
