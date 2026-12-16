@@ -39,19 +39,22 @@
 async function cargarAyudas(){
   try{
     const r = await fetch("ayudas.json");
-    const ayudas = await r.json();
+    const data = await r.json();
+    const ayudas = Array.isArray(data) ? data : (data.ayudas || data.items || Object.values(data));
     let html = "";
     ayudas.forEach(a=>{
+      if(typeof a !== "object") return;
       html += `<div class="ayuda">
-        <h3>${a.titulo || a.nombre || "Ayuda"}</h3>
-        <p>${a.descripcion || ""}</p>
-        <p><b>Plazo:</b> ${a.plazo || "Ver convocatoria"}</p>
+        <h3>${a.titulo || a.nombre || a.title || "Ayuda"}</h3>
+        <p>${a.descripcion || a.descripción || a.texto || ""}</p>
+        <p><b>Plazo:</b> ${a.plazo || a.fecha || "Ver convocatoria"}</p>
         <a href="https://forms.gle/aLAbZgFgBkmz1Zy17" target="_blank">📝 Solicitar esta ayuda</a>
       </div>`;
     });
+    if(!html) html = "<p style='padding:15px'>No hay ayudas: " + JSON.stringify(data).slice(0,200) + "</p>";
     document.getElementById("listaAyudas").innerHTML = html;
   }catch(e){
-    document.getElementById("listaAyudas").innerHTML = "<p style='padding:15px'>Cargando ayudas...</p>";
+    document.getElementById("listaAyudas").innerHTML = "<p style='padding:15px'>Error: " + e.message + "</p>";
   }
 }
 
