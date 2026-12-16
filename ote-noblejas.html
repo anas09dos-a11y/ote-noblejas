@@ -38,7 +38,7 @@
 // --- 1. AYUDAS ---
 async function cargarAyudas(){
   try{
-    const r = await fetch("https://anas09dos-a11y.github.io/noblejas-ayudas/ayudas.json");
+    const r = await fetch("ayudas.json");
     const ayudas = await r.json();
     let html = "";
     ayudas.forEach(a=>{
