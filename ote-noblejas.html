@@ -3,106 +3,108 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>OTE Noblejas - Ayudas</title>
- <link rel="icon" href="e41a752d-9acb-0135-0fdc-e64ce3b6147a.jpeg">
-<link rel="apple-touch-icon" href="e41a752d-9acb-0135-0fdc-e64ce3b6147a.jpeg">
+<title>Ayudas Noblejas</title>
 <style>
-  *{box-sizing:border-box;font-family:system-ui,Arial}
-  body{margin:0;background:#f2f4f7;color:#111}
-  header{background:#0b5a3c;color:white;padding:18px 16px;position:sticky;top:0}
-  header h1{margin:0;font-size:22px}
-  header p{margin:4px 0 0;opacity:.9;font-size:13px}
-  .bar{padding:12px 16px;background:white;position:sticky;top:78px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
-  input,select{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;font-size:15px;margin-bottom:8px}
-  .row{display:flex;gap:8px}
-  .row select{flex:1}
-  .card{background:white;margin:12px 16px;padding:16px;border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
-  .pill{display:inline-block;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:700}
-  .abierta{background:#d9f5e3;color:#0b6b33}
-  .cerrada{background:#fde0e0;color:#9b1c1c}
-  .card h2{margin:10px 0 6px;font-size:18px}
-  .card p{margin:4px 0;font-size:14px;line-height:1.4}
-  b{color:#0b5a3c}
-  .btn{display:block;text-align:center;background:#0b5a3c;color:white;padding:12px;border-radius:10px;text-decoration:none;margin-top:10px;font-weight:700;border:0;cursor:pointer}
-  .foot{padding:16px;text-align:center;font-size:12px;color:#777}
-  .update{background:#eef6ff;padding:10px 16px;font-size:13px}
-  #login{position:fixed;inset:0;background:#0b5a3c;display:flex;align-items:center;justify-content:center;padding:20px;z-index:99}
-  .login-box{background:white;width:100%;max-width:360px;padding:24px;border-radius:16px;text-align:center}
-  .login-box h1{margin:0;color:#0b5a3c}
-  .login-box p{font-size:13px;color:#666}
-  #error{color:#b00020;font-size:13px;display:none;margin-top:8px}
-  #app{display:none}
+  body{font-family:Arial,sans-serif;margin:0;background:#f4f4f4}
+  header{background:#0b6e4f;color:white;padding:15px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0}
+  header h1{margin:0;font-size:20px}
+  #campana{background:white;border:none;font-size:20px;padding:8px 12px;border-radius:20px;cursor:pointer;position:relative}
+  #numCampana{background:red;color:white;border-radius:50%;padding:2px 7px;font-size:13px;position:absolute;top:-5px;right:-5px}
+  #panel{ display:none; background:white; margin:10px; padding:15px; border-radius:12px; box-shadow:0 2px 10px rgba(0,0,0,.2)}
+  .solicitud{border-bottom:1px solid #ddd;padding:10px 0}
+  .solicitud b{color:#0b6e4f}
+  .ayuda{background:white;margin:10px;padding:15px;border-radius:12px}
+  .ayuda h3{margin:0 0 5px 0}
+  .ayuda a{display:inline-block;margin-top:10px;background:#0b6e4f;color:white;padding:10px 15px;border-radius:8px;text-decoration:none}
 </style>
 </head>
 <body>
-<div id="login">
-  <div class="login-box">
-    <h1>OTE Noblejas</h1>
-    <p>Acceso interno · Solo personal OTE</p>
-    <select id="usuario">
-      <option value="direccion">Dirección OTE</option>
-      <option value="info">Info OTE</option>
-    </select>
-    <input id="clave" type="password" placeholder="Contraseña">
-    <button class="btn" onclick="entrar()">Entrar</button>
-    <p id="error">Usuario o contraseña incorrectos.</p>
-  </div>
+
+<header>
+  <h1>🏛️ Ayudas Noblejas</h1>
+  <button id="campana" onclick="abrirCerrar()">🔔 <span id="numCampana">0</span></button>
+</header>
+
+<div id="panel">
+  <h2>🔔 Solicitudes recibidas</h2>
+  <p id="total"></p>
+  <div id="listaSolicitudes">Cargando...</div>
+  <button onclick="abrirCerrar()" style="margin-top:10px;padding:10px;width:100%">Cerrar</button>
 </div>
-<div id="app">
-<header><h1>OTE Noblejas</h1><p id="saludo">App interna · Solo personal OTE</p></header>
-<div class="update" id="update-text">🔄 Cargando actualización automática...</div>
-<div class="bar">
-  <input id="buscador" placeholder="Buscar: estudiantes, vivienda, placas..." oninput="filtrar()">
-  <div class="row">
-    <select id="tipo" onchange="filtrar()"><option value="todas">Todas las ayudas</option><option value="vecinos">Para vecinos</option><option value="ayto">Para el Ayuntamiento</option></select>
-    <select id="estado" onchange="filtrar()"><option value="todas">Abiertas + Cerradas</option><option value="ABIERTA">Solo abiertas</option><option value="CERRADA">Solo cerradas</option></select>
-  </div>
-</div>
-<div id="lista"><p style="text-align:center;padding:20px">Cargando ayudas...</p></div>
-<div class="foot">OTE Noblejas · Información orientativa. Comprobar siempre en la web oficial antes de comunicarla al ciudadano.</div>
-</div>
+
+<div id="listaAyudas" style="padding-bottom:20px"></div>
+
 <script>
-const USUARIOS = {
-  direccion: { nombre:"Dirección OTE", clave:"DireccionOTE01" },
-  info: { nombre:"Info OTE", clave:"InfoOTE02" }
-};
-let usuarioActual = null;
-function entrar(){
-  const u = document.getElementById('usuario').value;
-  const v = document.getElementById('clave').value;
-  if(v === USUARIOS[u].clave){
-    usuarioActual = USUARIOS[u];
-    document.getElementById('login').style.display = "none";
-    document.getElementById('app').style.display = "block";
-    document.getElementById('saludo').innerText = "Conectado como: " + usuarioActual.nombre + " · Ves todas las ayudas";
-    cargarAyudas();
-  } else { document.getElementById('error').style.display = "block"; }
+// --- 1. AYUDAS ---
+async function cargarAyudas(){
+  try{
+    const r = await fetch("ayudas.json");
+    const ayudas = await r.json();
+    let html = "";
+    ayudas.forEach(a=>{
+      html += `<div class="ayuda">
+        <h3>${a.titulo || a.nombre || "Ayuda"}</h3>
+        <p>${a.descripcion || ""}</p>
+        <p><b>Plazo:</b> ${a.plazo || "Ver convocatoria"}</p>
+        <a href="https://forms.gle/aLAbZgFgBkmz1Zy17" target="_blank">📝 Solicitar esta ayuda</a>
+      </div>`;
+    });
+    document.getElementById("listaAyudas").innerHTML = html;
+  }catch(e){
+    document.getElementById("listaAyudas").innerHTML = "<p style='padding:15px'>Cargando ayudas...</p>";
+  }
 }
-document.getElementById('clave').addEventListener('keydown', e=>{ if(e.key==='Enter') entrar(); });
-let ayudas = [];
-function cargarAyudas(){
-  fetch('ayudas.json')
-    .then(r => r.json())
-    .then(datos => {
-      ayudas = datos.ayudas;
-      document.getElementById('update-text').innerHTML = "🔄 <b>Actualización automática diaria:</b> Última revisión " + datos.actualizado + " · Fuentes: noblejas.es, JCCM, IDAE, Diputación Toledo";
-      filtrar();
-    })
-    .catch(()=>{ document.getElementById('lista').innerHTML = "<p style='text-align:center;padding:20px'>Error al cargar ayudas.json. Revisa que el archivo esté subido.</p>"; });
+
+// --- 2. CAMPANITA - LEE LA HOJA ---
+const HOJA_URL = "https://docs.google.com/spreadsheets/d/185YY-J022MMSJkqmQs0WnhbGlP2FrZP-j4ot4yyDTGg/export?format=csv";
+
+function separarCSV(linea){
+  // separa por comas respetando las comillas
+  const res=[]; let actual=""; let enComillas=false;
+  for(let c of linea){
+    if(c=='"'){ enComillas=!enComillas; }
+    else if(c==',' && !enComillas){ res.push(actual); actual=""; }
+    else{ actual+=c; }
+  }
+  res.push(actual);
+  return res;
 }
-function filtrar(){
-  const q = document.getElementById('buscador').value.toLowerCase();
-  const tipo = document.getElementById('tipo').value;
-  const estado = document.getElementById('estado').value;
-  const lista = document.getElementById('lista');
-  lista.innerHTML = "";
-  const filtradas = ayudas.filter(a => (tipo==="todas" || a.para===tipo) && (estado==="todas" || a.estado===estado) && (a.nombre.toLowerCase().includes(q) || a.quien.toLowerCase().includes(q) || a.que.toLowerCase().includes(q)));
-  if(filtradas.length===0) lista.innerHTML = "<p style='text-align:center;padding:20px'>No hay ayudas con ese filtro.</p>";
-  filtradas.forEach(a=>{
-    const clase = a.estado==="ABIERTA" ? "abierta" : "cerrada";
-    lista.innerHTML += `<div class="card"><span class="pill ${clase}">● ${a.estado}</span> <span class="pill" style="background:#eee">${a.para==="vecinos"?"PARA VECINOS":"PARA AYUNTAMIENTO"}</span><h2>${a.nombre}</h2><p><b>¿Para quién?</b> ${a.quien}</p><p><b>¿Qué dan?</b> ${a.que}</p><p><b>¿Hasta cuándo?</b> ${a.plazo}</p><p><b>¿Dónde se pide?</b> ${a.donde}</p><p style="background:#fff8d6;padding:8px;border-radius:8px">${a.nota}</p><a class="btn" href="${a.enlace}" target="_blank">Ver fuente oficial ↗</a></div>`;
-  });
+
+async function cargarSolicitudes(){
+  try{
+    const r = await fetch(HOJA_URL);
+    const texto = await r.text();
+    const lineas = texto.trim().split("\n");
+    if(lineas.length<=1){ document.getElementById("numCampana").innerText="0"; document.getElementById("listaSolicitudes").innerHTML="Todavía no hay solicitudes."; return; }
+    const cabeceras = separarCSV(lineas[0]);
+    const filas = lineas.slice(1);
+    document.getElementById("numCampana").innerText = filas.length;
+    document.getElementById("total").innerText = "Total: " + filas.length + " solicitudes";
+
+    let html="";
+    // lo mostramos del más nuevo al más viejo
+    [...filas].reverse().forEach(f=>{
+      const datos = separarCSV(f);
+      html += `<div class="solicitud">`;
+      cabeceras.forEach((cab,i)=>{
+        if(datos[i]) html += `<div><b>${cab}:</b> ${datos[i]}</div>`;
+      });
+      html += `</div>`;
+    });
+    document.getElementById("listaSolicitudes").innerHTML = html;
+  }catch(e){
+    document.getElementById("listaSolicitudes").innerHTML="No se pudo cargar. Revisa que la hoja esté en 'Cualquier persona con el enlace'.";
+  }
 }
+
+function abrirCerrar(){
+  const p = document.getElementById("panel");
+  p.style.display = p.style.display=="block" ? "none" : "block";
+  window.scrollTo(0,0);
+}
+
+cargarAyudas();
+cargarSolicitudes();
 </script>
 </body>
 </html>
