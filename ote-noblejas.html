@@ -75,14 +75,16 @@ async function cargarSolicitudes(){
     const r = await fetch(HOJA_URL);
     const texto = await r.text();
     const lineas = texto.trim().split("\n");
-    if(lineas.length<=1){ document.getElementById("numCampana").innerText="0"; document.getElementById("listaSolicitudes").innerHTML="Todavía no hay solicitudes."; return; }
+    if(lineas.length<=1){ document.getElementById("numCampana").innerText="0"; return; }
     const cabeceras = separarCSV(lineas[0]);
     const filas = lineas.slice(1);
-    document.getElementById("numCampana").innerText = filas.length;
+    let vistos = parseInt(localStorage.getItem("solicitudesVistas") || "0");
+    let nuevos = filas.length - vistos;
+    if(nuevos < 0) nuevos = 0;
+    document.getElementById("numCampana").innerText = nuevos;
+    document.getElementById("numCampana").style.display = nuevos==0 ? "none" : "inline-block";
     document.getElementById("total").innerText = "Total: " + filas.length + " solicitudes";
-
     let html="";
-    // lo mostramos del más nuevo al más viejo
     [...filas].reverse().forEach(f=>{
       const datos = separarCSV(f);
       html += `<div class="solicitud">`;
@@ -92,14 +94,20 @@ async function cargarSolicitudes(){
       html += `</div>`;
     });
     document.getElementById("listaSolicitudes").innerHTML = html;
-  }catch(e){
-    document.getElementById("listaSolicitudes").innerHTML="No se pudo cargar. Revisa que la hoja esté en 'Cualquier persona con el enlace'.";
-  }
-}
+    window.totalSolicitudes = filas.length;
+  }catch(e){}
 
 function abrirCerrar(){
   const p = document.getElementById("panel");
-  p.style.display = p.style.display=="block" ? "none" : "block";
+  const abierto = p.style.display=="block";
+  if(!abierto){
+    p.style.display="block";
+    localStorage.setItem("solicitudesVistas", window.totalSolicitudes);
+    document.getElementById("numCampana").innerText="0";
+    document.getElementById("numCampana").style.display="none";
+  } else {
+    p.style.display="none";
+  }
   window.scrollTo(0,0);
 }
 
