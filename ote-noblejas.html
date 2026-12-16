@@ -10,20 +10,50 @@
   header h1{margin:0;font-size:20px}
   #campana{background:white;border:none;font-size:20px;padding:8px 12px;border-radius:20px;cursor:pointer;position:relative}
   #numCampana{background:red;color:white;border-radius:50%;padding:2px 7px;font-size:13px;position:absolute;top:-5px;right:-5px}
-  #panel{ display:none; background:white; margin:10px; padding:15px; border-radius:12px; box-shadow:0 2px 10px rgba(0,0,0,.2)}
+  #panel{display:none;background:white;margin:10px;padding:15px;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.2)}
   .solicitud{border-bottom:1px solid #ddd;padding:10px 0}
   .solicitud b{color:#0b6e4f}
   .ayuda{background:white;margin:10px;padding:15px;border-radius:12px}
   .ayuda h3{margin:0 0 5px 0}
   .ayuda a{display:inline-block;margin-top:10px;background:#0b6e4f;color:white;padding:10px 15px;border-radius:8px;text-decoration:none}
+  .filtros{display:flex;gap:8px;padding:10px;flex-wrap:wrap}
+  .filtros button{padding:8px 14px;border-radius:20px;border:1px solid #0b6e4f;background:white;cursor:pointer}
+  .filtros button.activo{background:#0b6e4f;color:white}
+  #buscador{margin:0 10px 10px 10px;width:calc(100% - 20px);padding:10px;border-radius:8px;border:1px solid #ddd;box-sizing:border-box}
+  .badge{display:inline-block;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold;margin-bottom:8px}
+  .abierta{background:#d4edda;color:#155724}
+  .cerrada{background:#f8d7da;color:#721c24}
+  #login{position:fixed;inset:0;background:#0b6e4f;display:flex;align-items:center;justify-content:center;padding:20px;z-index:99}
+  .login-box{background:white;width:100%;max-width:360px;padding:24px;border-radius:16px;text-align:center}
+  .login-box h1{margin:0;color:#0b6e4f}
+  .login-box select,.login-box input{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;font-size:15px;margin-bottom:10px;box-sizing:border-box}
+  .btn{display:block;text-align:center;background:#0b6e4f;color:white;padding:12px;border-radius:10px;text-decoration:none;margin-top:10px;font-weight:700;border:0;cursor:pointer;width:100%}
+  #error{color:#b00020;font-size:13px;display:none;margin-top:8px}
+  #app{display:none}
 </style>
 </head>
 <body>
 
+<div id="login">
+  <div class="login-box">
+    <h1>OTE Noblejas</h1>
+    <p>Acceso interno · Solo personal OTE</p>
+    <select id="usuario">
+      <option value="direccion">Dirección OTE</option>
+      <option value="info">Info OTE</option>
+    </select>
+    <input id="clave" type="password" placeholder="Contraseña">
+    <button class="btn" onclick="entrar()">Entrar</button>
+    <p id="error">Usuario o contraseña incorrectos.</p>
+  </div>
+</div>
+
+<div id="app">
 <header>
   <h1>🏛️ Ayudas Noblejas</h1>
   <button id="campana" onclick="abrirCerrar()">🔔 <span id="numCampana">0</span></button>
 </header>
+<p id="saludo" style="padding:10px 10px 0;margin:0;font-size:13px"></p>
 
 <div id="panel">
   <h2>🔔 Solicitudes recibidas</h2>
@@ -32,35 +62,110 @@
   <button onclick="abrirCerrar()" style="margin-top:10px;padding:10px;width:100%">Cerrar</button>
 </div>
 
+<div class="filtros">
+  <button id="btnTodas" class="activo" onclick="setFiltro('todas')">Todas</button>
+  <button id="btnAbiertas" onclick="setFiltro('abierta')">Abiertas</button>
+  <button id="btnCerradas" onclick="setFiltro('cerrada')">Cerradas</button>
+  <select id="tipo" onchange="pintarAyudas()" style="padding:8px;border-radius:20px;border:1px solid #0b6e4f">
+    <option value="todas">Todas: vecinos + Ayuntamiento</option>
+    <option value="vecinos">Solo vecinos</option>
+    <option value="ayto">Solo Ayuntamiento</option>
+  </select>
+</div>
+<input id="buscador" placeholder="🔍 Buscar ayuda..." oninput="pintarAyudas()">
 <div id="listaAyudas" style="padding-bottom:20px"></div>
+</div>
 
 <script>
-// --- 1. AYUDAS ---
+// --- LOGIN ---
+const USUARIOS = {
+  direccion: { nombre:"Dirección OTE", clave:"DireccionOTE01", rol:"direccion" },
+  info: { nombre:"Info OTE", clave:"InfoOTE02", rol:"info" }
+};
+let usuarioActual = null;
+function entrar(){
+  const u = document.getElementById('usuario').value;
+  const v = document.getElementById('clave').value;
+  if(v === USUARIOS[u].clave){
+    usuarioActual = USUARIOS[u];
+    document.getElementById('login').style.display = "none";
+    document.getElementById('app').style.display = "block";
+    document.getElementById('saludo').innerText = "Conectado como: " + usuarioActual.nombre;
+    if(usuarioActual.rol === "info"){
+      document.getElementById('tipo').value = "vecinos";
+    }
+    cargarAyudas();
+    cargarSolicitudes();
+  } else {
+    document.getElementById('error').style.display = "block";
+  }
+}
+document.getElementById('clave').addEventListener('keydown', e=>{ if(e.key==='Enter') entrar(); });
+
+// --- AYUDAS ---
+let todasAyudas = [];
+let filtroActual = 'todas';
+function getInfo(a){
+  return a.descripcion || a.descripción || a.detalle || a.resumen || a.contenido || a.info || a.explicacion || a.texto || a.descripcion_larga || a.que || "";
+}
+function getEstado(a){
+  let e = (a.estado || a.status || "").toLowerCase();
+  if(e.includes("cerr")) return "cerrada";
+  if(e.includes("abier")) return "abierta";
+  if(a.abierta === false || a.activa === false) return "cerrada";
+  return "abierta";
+}
+function getPara(a){
+  let p = (a.para || a.tipo || a.destinatario || "vecinos").toLowerCase();
+  if(p.includes("ayunt") || p.includes("ayto")) return "ayto";
+  return "vecinos";
+}
 async function cargarAyudas(){
   try{
     const r = await fetch("ayudas.json");
     const data = await r.json();
-    const ayudas = Array.isArray(data) ? data : (data.ayudas || data.items || Object.values(data));
-    let html = "";
-    ayudas.forEach(a=>{
-      if(typeof a !== "object") return;
-      html += `<div class="ayuda">
-        <h3>${a.titulo || a.nombre || a.title || "Ayuda"}</h3>
-        <p>${a.descripcion || a.descripción || a.texto || ""}</p>
-        <p><b>Plazo:</b> ${a.plazo || a.fecha || "Ver convocatoria"}</p>
-        <a href="https://forms.gle/aLAbZgFgBkmz1Zy17" target="_blank">📝 Solicitar esta ayuda</a>
-      </div>`;
-    });
-    if(!html) html = "<p style='padding:15px'>No hay ayudas: " + JSON.stringify(data).slice(0,200) + "</p>";
-    document.getElementById("listaAyudas").innerHTML = html;
+    todasAyudas = Array.isArray(data) ? data : (data.ayudas || data.items || Object.values(data));
+    pintarAyudas();
   }catch(e){
     document.getElementById("listaAyudas").innerHTML = "<p style='padding:15px'>Error: " + e.message + "</p>";
   }
 }
+function setFiltro(f){
+  filtroActual = f;
+  document.getElementById("btnTodas").className = f=='todas' ? 'activo' : '';
+  document.getElementById("btnAbiertas").className = f=='abierta' ? 'activo' : '';
+  document.getElementById("btnCerradas").className = f=='cerrada' ? 'activo' : '';
+  pintarAyudas();
+}
+function pintarAyudas(){
+  const q = (document.getElementById("buscador").value || "").toLowerCase();
+  const tipo = document.getElementById("tipo").value;
+  let html = "";
+  todasAyudas.forEach(a=>{
+    if(typeof a !== "object") return;
+    const titulo = a.titulo || a.nombre || a.title || "Ayuda";
+    const info = getInfo(a);
+    const estado = getEstado(a);
+    const para = getPara(a);
+    if(usuarioActual && usuarioActual.rol === "info" && para === "ayto") return;
+    if(tipo !== 'todas' && para !== tipo) return;
+    if(filtroActual !== 'todas' && estado !== filtroActual) return;
+    if(q && !(titulo.toLowerCase().includes(q) || info.toLowerCase().includes(q))) return;
+    html += `<div class="ayuda">
+      <span class="badge ${estado}">${estado === 'abierta' ? '🟢 ABIERTA' : '🔴 CERRADA'}</span>
+      <span class="badge" style="background:#eee">${para === 'vecinos' ? 'PARA VECINOS' : 'PARA AYUNTAMIENTO'}</span>
+      <h3>${titulo}</h3>
+      <p>${info}</p>
+      <p><b>Plazo:</b> ${a.plazo || a.fecha || "Ver convocatoria"}</p>
+      <a href="https://forms.gle/aLAbZgFgBkmz1Zy17" target="_blank">📝 Solicitar esta ayuda</a>
+    </div>`;
+  });
+  if(!html) html = "<p style='padding:15px'>No hay ayudas con ese filtro.</p>";
+  document.getElementById("listaAyudas").innerHTML = html;
+}
 
-// --- 2. CAMPANITA - LEE LA HOJA ---
+// --- CAMPANITA - FORMULARIOS ---
 const HOJA_URL = "https://docs.google.com/spreadsheets/d/185YY-J022MMSJkqmQs0WnhbGlP2FrZP-j4ot4yyDTGg/export?format=csv";
-
 function separarCSV(linea){
   const res=[]; let actual=""; let enComillas=false;
   for(let c of linea){
@@ -71,7 +176,6 @@ function separarCSV(linea){
   res.push(actual);
   return res;
 }
-
 async function cargarSolicitudes(){
   try{
     const r = await fetch(HOJA_URL);
@@ -99,7 +203,6 @@ async function cargarSolicitudes(){
     window.totalSolicitudes = filas.length;
   }catch(e){}
 }
-
 function abrirCerrar(){
   const p = document.getElementById("panel");
   const abierto = p.style.display=="block";
@@ -112,9 +215,6 @@ function abrirCerrar(){
     p.style.display="none";
   }
 }
-
-cargarAyudas();
-cargarSolicitudes();
 </script>
 </body>
 </html>
